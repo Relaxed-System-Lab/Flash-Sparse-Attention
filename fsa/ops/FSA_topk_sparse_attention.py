@@ -206,7 +206,7 @@ def reduce_kernel(
     acc_o = tl.zeros((BLOCK_SIZE_D,), dtype=tl.float32)
     acc_o += last_acc_o
 
-    lse_ptrs = (lse_ptr + pid_q_j * stride_lse_n,)
+    lse_ptrs = lse_ptr + pid_q_j * stride_lse_n
     # Load lse
     lse = tl.load(lse_ptrs, mask=pid_q_j < total_len, other=float("-inf"))
 
