@@ -842,10 +842,10 @@ def reduce_output(
 ):
 
     num_qy_loop = 4
-    num_qz_loop = total_len // num_qy_loop
+    num_qz_loop = triton.cdiv(total_len, num_qy_loop)
 
     grid_reduce = lambda META: (
-        num_qy_loop + (total_len % num_qy_loop != 0),
+        num_qy_loop,
         num_qz_loop,
     )
 
@@ -1501,10 +1501,10 @@ def backward_dq_opt_per_seq(
             )
 
         num_qy_loop = 4
-        num_qz_loop = total_len // num_qy_loop
+        num_qz_loop = triton.cdiv(total_len, num_qy_loop)
 
         grid_reduce = lambda META: (
-            num_qy_loop + (total_len % num_qy_loop != 0),
+            num_qy_loop,
             num_qz_loop,
         )
         dq_reduce_kernel[grid_reduce](
